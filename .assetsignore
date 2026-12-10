@@ -12,3 +12,5 @@ wrangler.jsonc
 vercel.json
 *.md
 *.log
+package.json
+package-lock.json
