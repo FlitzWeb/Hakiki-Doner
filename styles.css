@@ -728,3 +728,4 @@ body.has-modal { overflow: hidden; }
   .weekactie__cta .btn { width: 100%; }
 }
 [data-role="weekactie"][hidden] { display: none !important; }
+.weekactie__label { color: var(--deal); }
