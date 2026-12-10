@@ -227,6 +227,11 @@
     <!-- ===== HERO ===== -->
     <section class="hero">
       <div class="container hero__inner">
+        <!-- Weekactie-label: zichtbaar zolang WEEKACTIE in main.js loopt -->
+        <a class="hero__actie" href="#weekactie" data-role="weekactie" hidden>
+          <span class="hero__actie-tag">Weekactie</span>
+          <span><span data-role="weekactie-titel">Hotwings</span> al vanaf <strong data-role="weekactie-vanaf"></strong></span>
+        </a>
         <h1 class="hero__title"><em>De echte</em> döner<br />van Woensel</h1>
 
         <div class="hero__ctas">
@@ -255,6 +260,21 @@
           <span>Winkelcentrum Woensel 414, Eindhoven</span>
           <span class="hero__meta-sep">·</span>
           <a href="tel:+31402483606">040 248 3606</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WEEKACTIE (zichtbaar zolang WEEKACTIE in main.js loopt; prijzen komen daar ook vandaan) ===== -->
+    <section class="weekactie" id="weekactie" data-role="weekactie" hidden>
+      <div class="container weekactie__inner">
+        <div class="weekactie__head">
+          <p class="weekactie__kicker">Weekactie</p>
+          <h2 class="weekactie__title"><span data-role="weekactie-titel">Hotwings</span> voor minder</h2>
+          <p class="weekactie__tot">Alleen deze week, <span data-role="weekactie-tot"></span></p>
+        </div>
+        <ul class="weekactie__deals" id="weekactie-items"></ul>
+        <div class="weekactie__cta">
+          <a class="btn btn--pill btn--lg" href="tel:+31402483606"><svg class="btn__ico" width="18" height="18" aria-hidden="true"><use href="#ico-phone"/></svg>Bestel: 040 248 3606</a>
         </div>
       </div>
     </section>
