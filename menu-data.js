@@ -165,7 +165,7 @@ window.HAKIKI_MENU = [
     items: [
       { name: "Hotwings 3 stuks", price: 450, from: true },
       { name: "Hotwings 6 stuks", price: 750, from: true },
-      { name: "Hotwings 10 stuks", price: 1000, from: true },
+      { name: "Hotwings 10 stuks", price: 1050, from: true },
       { name: "Hotwings 15 stuks", price: 1400, from: true },
       { name: "Hotwings 20 stuks", price: 1750, from: true },
       { name: "Hotwings menu", price: 1250, from: true, desc: "6 hotwings met friet en frisdrank" },

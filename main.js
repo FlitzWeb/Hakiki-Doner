@@ -28,7 +28,7 @@
   var WEEKACTIE = {
     titel: "Hotwings",
     vanaf: new Date(2026, 11, 7),  // eerste dag van de actie (maandag 7 december 2026)
-    tot: new Date(2026, 11, 14),   // eerste dag zonder actie (maandag 14 december 2026)
+    tot: null,                     // eerste dag zonder actie; null = loopt door tot iemand een datum invult
     items: [
       { naam: "10 hotwings", was: 1050, nu: 850, menu: "Hotwings 10 stuks" },
       { naam: "20 hotwings", was: 1750, nu: 1495, menu: "Hotwings 20 stuks" },
@@ -37,7 +37,7 @@
   };
 
   function weekactieActief(now) {
-    return now >= WEEKACTIE.vanaf && now < WEEKACTIE.tot;
+    return now >= WEEKACTIE.vanaf && (!WEEKACTIE.tot || now < WEEKACTIE.tot);
   }
 
   function actieVoor(name) {
@@ -381,8 +381,11 @@
     var aan = weekactieActief(now);
     document.querySelectorAll('[data-role="weekactie"]').forEach(function (el) { el.hidden = !aan; });
     if (!aan) return;
-    var laatste = new Date(WEEKACTIE.tot.getTime() - 864e5);
-    var totTekst = "t/m " + DAY_NL[laatste.getDay()].toLowerCase() + " " + laatste.getDate() + " " + MAAND_NL[laatste.getMonth()];
+    var totTekst = "Tijdelijk, zolang de actie loopt";
+    if (WEEKACTIE.tot) {
+      var laatste = new Date(WEEKACTIE.tot.getTime() - 864e5);
+      totTekst = "Alleen t/m " + DAY_NL[laatste.getDay()] + " " + laatste.getDate() + " " + MAAND_NL[laatste.getMonth()];
+    }
     var laagste = Math.min.apply(null, WEEKACTIE.items.map(function (it) { return it.nu; }));
     document.querySelectorAll('[data-role="weekactie-titel"]').forEach(function (el) { el.textContent = WEEKACTIE.titel; });
     document.querySelectorAll('[data-role="weekactie-tot"]').forEach(function (el) { el.textContent = totTekst; });
