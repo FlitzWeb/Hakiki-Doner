@@ -715,7 +715,7 @@ body.has-modal { overflow: hidden; }
 .mitem__price--actie s { color: var(--muted); font-weight: 500; margin-right: 2px; }
 .mitem__flag {
   display: inline-block; margin-right: 4px; padding: 2px 7px; border-radius: var(--pill);
-  background: var(--red); color: #fff; font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; vertical-align: 1px;
+  background: var(--red); color: #fff; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; vertical-align: 1px;
 }
 
 @media (max-width: 760px) {
