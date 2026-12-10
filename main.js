@@ -19,6 +19,35 @@
     });
   };
 
+  /* ---------------- Weekactie ----------------
+     Het weekactie-blok (#weekactie), het label in de hero en de actie-
+     labels in de menukaart staan alleen online tussen "vanaf" en "tot".
+     Prijzen in centen. "menu" = de naam in menu-data.js die tijdens de
+     actie de actieprijs krijgt (leeg laten als het gerecht niet op het menu staat).
+     Nieuwe actie? Pas titel, items en datums aan; de rest gaat vanzelf. */
+  var WEEKACTIE = {
+    titel: "Hotwings",
+    vanaf: new Date(2026, 11, 7),  // eerste dag van de actie (maandag 7 december 2026)
+    tot: null,                     // eerste dag zonder actie; null = loopt door tot iemand een datum invult
+    items: [
+      { naam: "10 hotwings", was: 1050, nu: 850, menu: "Hotwings 10 stuks" },
+      { naam: "20 hotwings", was: 1750, nu: 1495, menu: "Hotwings 20 stuks" },
+      { naam: "50 hotwings", was: 4500, nu: 3995, menu: "" }
+    ]
+  };
+
+  function weekactieActief(now) {
+    return now >= WEEKACTIE.vanaf && (!WEEKACTIE.tot || now < WEEKACTIE.tot);
+  }
+
+  function actieVoor(name) {
+    if (!weekactieActief(NOW())) return null;
+    for (var i = 0; i < WEEKACTIE.items.length; i++) {
+      if (WEEKACTIE.items[i].menu && WEEKACTIE.items[i].menu === name) return WEEKACTIE.items[i];
+    }
+    return null;
+  }
+
   /* ---------------- Menu render ---------------- */
   var grid = document.getElementById("menu-grid");
   var filter = document.getElementById("menu-filter");
@@ -31,12 +60,18 @@
     if (item.soldout) {
       return '<span class="mitem__soldout">Tijdelijk uitverkocht</span>';
     }
+    var actie = actieVoor(item.name);
+    if (actie) {
+      return '<span class="mitem__price mitem__price--actie">' +
+        '<span class="mitem__flag">Weekactie</span> ' +
+        "<s>" + euro(actie.was) + "</s> " + euro(actie.nu) + "</span>";
+    }
     var from = item.from ? '<span class="from">vanaf</span> ' : "";
     return '<span class="mitem__price">' + from + euro(item.price) + "</span>";
   }
 
   function itemHtml(item) {
-    var cls = "mitem" + (item.soldout ? " mitem--soldout" : "");
+    var cls = "mitem" + (item.soldout ? " mitem--soldout" : "") + (actieVoor(item.name) ? " mitem--actie" : "");
     var desc = item.desc ? '<span class="mitem__desc">' + esc(item.desc) + "</span>" : "";
     return (
       '<li class="' + cls + '">' +
@@ -342,11 +377,40 @@
     if (a) e.preventDefault();
   });
 
+  function paintWeekactie(now) {
+    var aan = weekactieActief(now);
+    document.querySelectorAll('[data-role="weekactie"]').forEach(function (el) { el.hidden = !aan; });
+    if (!aan) return;
+    var totTekst = "Tijdelijk, zolang de actie loopt";
+    if (WEEKACTIE.tot) {
+      var laatste = new Date(WEEKACTIE.tot.getTime() - 864e5);
+      totTekst = "Alleen t/m " + DAY_NL[laatste.getDay()] + " " + laatste.getDate() + " " + MAAND_NL[laatste.getMonth()];
+    }
+    var laagste = Math.min.apply(null, WEEKACTIE.items.map(function (it) { return it.nu; }));
+    document.querySelectorAll('[data-role="weekactie-titel"]').forEach(function (el) { el.textContent = WEEKACTIE.titel; });
+    document.querySelectorAll('[data-role="weekactie-tot"]').forEach(function (el) { el.textContent = totTekst; });
+    document.querySelectorAll('[data-role="weekactie-vanaf"]').forEach(function (el) { el.textContent = euro(laagste); });
+    var lijst = document.getElementById("weekactie-items");
+    if (lijst && !lijst.dataset.klaar) {
+      lijst.dataset.klaar = "1";
+      lijst.innerHTML = WEEKACTIE.items.map(function (it) {
+        var scheelt = it.was - it.nu;
+        return '<li class="wdeal">' +
+          '<span class="wdeal__naam">' + esc(it.naam) + "</span> " +
+          '<span class="wdeal__was">van <s>' + euro(it.was) + "</s></span> " +
+          '<span class="wdeal__nu">' + euro(it.nu) + "</span> " +
+          '<span class="wdeal__scheelt">' + euro(scheelt).replace(",00", "") + " goedkoper</span>" +
+        "</li>";
+      }).join("\n");
+    }
+  }
+
   function paintStatus() {
     var now = NOW();
     var st = computeStatus(now);
     paintVakantie(now);
     paintAfhaal(now);
+    paintWeekactie(now);
     toonVolgendeModal();
     document.querySelectorAll('[data-role="status"]').forEach(function (el) {
       el.classList.toggle("is-open", st.open);

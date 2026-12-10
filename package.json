@@ -1,0 +1,8 @@
+{
+  "name": "hakiki-doner",
+  "private": true,
+  "description": "Only here so Cloudflare Workers Builds installs wrangler from its build cache instead of downloading it on every deploy.",
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  }
+}

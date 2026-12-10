@@ -674,3 +674,58 @@ body.has-modal { overflow: hidden; }
   * { transition-duration: .01ms !important; }
   .polaroid:nth-child(odd), .polaroid:nth-child(even) { transform: none; }
 }
+
+/* =========================================================
+   WEEKACTIE (aan/uit via WEEKACTIE in main.js)
+   ========================================================= */
+.hero__actie {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px;
+  padding: 6px 16px 6px 6px; border-radius: var(--pill);
+  background: var(--black); color: #fff; text-decoration: none;
+  font-family: var(--font-deal); font-weight: 600; font-size: .92rem;
+  transition: transform .2s ease;
+}
+.hero__actie:hover { transform: translateY(-1px); }
+.hero__actie-tag {
+  background: var(--red); border-radius: var(--pill); padding: 4px 10px;
+  font-weight: 800; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em;
+}
+.hero__actie strong { color: var(--deal); font-weight: 800; }
+
+.weekactie { background: var(--black); color: #fff; font-family: var(--font-deal); padding: clamp(40px, 6vw, 72px) 0; }
+.weekactie__inner { display: grid; gap: clamp(22px, 3vw, 34px); }
+.weekactie__kicker { margin: 0 0 4px; font-family: var(--font-sign); font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1; color: var(--deal); }
+.weekactie__title { margin: 0 0 8px; font-weight: 900; font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.02; letter-spacing: -.025em; }
+.weekactie__tot { margin: 0; color: var(--muted-lt); font-weight: 500; }
+.weekactie__deals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.wdeal {
+  display: grid; gap: 4px; padding: 22px 22px 20px; border-radius: var(--r-md);
+  background: rgba(255,255,255,.05); border: 1px solid var(--line-dark);
+}
+.wdeal__naam { font-weight: 800; font-size: 1.15rem; }
+.wdeal__was { color: var(--muted-lt); font-size: .9rem; }
+.wdeal__was s { text-decoration-color: var(--red-bright); text-decoration-thickness: 2px; }
+.wdeal__nu { font-weight: 900; font-size: clamp(2.2rem, 4vw, 2.8rem); letter-spacing: -.03em; line-height: 1.05; color: var(--deal); font-variant-numeric: tabular-nums; }
+.wdeal__scheelt {
+  justify-self: start; margin-top: 6px; padding: 4px 10px; border-radius: var(--pill);
+  background: var(--red); font-weight: 800; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em;
+}
+.weekactie__cta .btn { font-family: var(--font-deal); }
+
+.mitem__price--actie s { color: var(--muted); font-weight: 500; margin-right: 2px; }
+.mitem__flag {
+  display: inline-block; margin-right: 4px; padding: 2px 7px; border-radius: var(--pill);
+  background: var(--red); color: #fff; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; vertical-align: 1px;
+}
+
+@media (max-width: 760px) {
+  .weekactie__deals { grid-template-columns: 1fr; }
+  .wdeal { grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; padding: 16px 18px; }
+  .wdeal__naam { grid-column: 1; }
+  .wdeal__was { grid-column: 1; grid-row: 2; }
+  .wdeal__nu { grid-column: 2; grid-row: 1 / span 2; font-size: 2rem; }
+  .wdeal__scheelt { grid-column: 1 / -1; }
+  .weekactie__cta .btn { width: 100%; }
+}
+[data-role="weekactie"][hidden] { display: none !important; }
+.weekactie__label { color: var(--deal); }
