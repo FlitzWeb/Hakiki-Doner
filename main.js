@@ -302,6 +302,12 @@
     document.querySelectorAll('[data-role="korting"]').forEach(function (el) { el.hidden = !korting; });
     document.querySelectorAll('[data-role="korting-uit"]').forEach(function (el) { el.hidden = korting; });
     document.querySelectorAll('[data-role="korting-pct"]').forEach(function (el) { el.textContent = KORTING.procent + "%"; });
+    // Screen readers and voice control: the name of each call button starts with the words that are
+    // visible on it, and the percentage comes from KORTING (never typed into the HTML).
+    var hoofdKnop = document.querySelector(".circle-cta--main");
+    if (hoofdKnop) hoofdKnop.setAttribute("aria-label", (korting ? "Bel & bespaar" : "Bel ons") + ": 040 248 3606");
+    var sticker = document.querySelector("a.sticker");
+    if (sticker) sticker.setAttribute("aria-label", KORTING.procent + "% bel & bespaar: 040 248 3606");
 
     var notice = document.getElementById("afhaal-notice");
     if (notice) {
