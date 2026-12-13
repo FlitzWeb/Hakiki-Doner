@@ -595,7 +595,8 @@ body.has-modal { overflow: hidden; }
 .find__map-link:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
 .find__map-credit {
   position: absolute; right: 8px; bottom: 6px; font-size: .7rem; color: var(--muted);
-  background: rgba(255,255,255,.85); padding: 2px 6px; border-radius: 6px; text-decoration: none;
+  background: rgba(255,255,255,.85); padding: 0 8px; border-radius: 6px; text-decoration: none;
+  line-height: 24px; /* 24 px tap target (WCAG 2.5.8) */
 }
 
 /* =========================================================
