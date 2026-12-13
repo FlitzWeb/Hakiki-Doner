@@ -17,7 +17,7 @@
   --red-bright: #E4222F;
   --black:      #17110F;    /* frame + dark sections + dark text */
   --ink:        #221A15;    /* body text */
-  --muted:      #7C7168;    /* secondary text on light */
+  --muted:      #73685F;    /* secondary text on light (4.5:1 on paper-2 too) */
   --muted-lt:   #C9BEB2;    /* secondary text on dark */
   --paper:      #FAF6EF;    /* warm white page */
   --paper-2:    #F2EBDF;    /* subtle alt surface */
