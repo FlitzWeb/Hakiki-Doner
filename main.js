@@ -309,6 +309,32 @@
     var sticker = document.querySelector("a.sticker");
     if (sticker) sticker.setAttribute("aria-label", KORTING.procent + "% bel & bespaar: 040 248 3606");
 
+    // Bel & Bespaar: show the saving in euros on two dishes from menu-data.js, so it stays right when
+    // a price or the percentage changes. A dish that is missing from the menu is simply left out.
+    var voorbeeld = document.querySelector("[data-korting-voorbeeld]");
+    if (voorbeeld) {
+      var euro = function (cent) { return "€\u00a0" + (cent / 100).toFixed(2).replace(".", ","); };
+      var prijsVan = function (naam) {
+        var gevonden = null;
+        (window.HAKIKI_MENU || []).forEach(function (cat) {
+          (cat.items || []).forEach(function (it) { if (it.name === naam && !it.from) gevonden = it.price; });
+        });
+        return gevonden;
+      };
+      var delen = ["Broodje döner", "Kapsalon döner"].map(function (naam) {
+        var p = prijsVan(naam);
+        if (!p) return null;
+        var nieuw = Math.round(p * (100 - KORTING.procent) / 100);
+        return "een " + naam.toLowerCase() + " van <s>" + euro(p) + "</s> voor <strong>" + euro(nieuw) + "</strong>";
+      }).filter(Boolean);
+      if (korting && delen.length) {
+        voorbeeld.innerHTML = "Zo scheelt het: " + delen.join(", ") + ".";
+        voorbeeld.hidden = false;
+      } else {
+        voorbeeld.hidden = true;
+      }
+    }
+
     var notice = document.getElementById("afhaal-notice");
     if (notice) {
       notice.hidden = fase === "voorbij" && !korting;

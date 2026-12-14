@@ -377,6 +377,9 @@ body.has-modal { overflow: hidden; }
 }
 .belbespaar__title { margin: 0 0 14px; font-weight: 900; font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
 .belbespaar__why { margin: 0; max-width: 42ch; font-size: 1.05rem; font-weight: 500; color: #5e1a14; }
+.belbespaar__voorbeeld { margin: 14px 0 0; max-width: 42ch; font-size: 1.05rem; font-weight: 600; line-height: 1.45; }
+.belbespaar__voorbeeld s { font-weight: 500; color: #5e1a14; }
+.belbespaar__voorbeeld strong { font-weight: 900; }
 .belbespaar__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .belbespaar__steps li {
   display: flex; align-items: center; gap: 14px; padding: 12px 16px;
