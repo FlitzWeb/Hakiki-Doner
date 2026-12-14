@@ -1,4 +1,4 @@
-"""Bouwt assets/map-woensel.jpg: een statische kaart van OpenStreetMap,
+"""Bouwt originals/map-woensel.jpg: een statische kaart van OpenStreetMap,
 zodat de site geen Google Maps-iframe (en dus geen Google-cookies) nodig heeft.
 Eenmalig draaien; opnieuw alleen als het adres verandert.
     python3 tools/build-map.py
@@ -30,5 +30,5 @@ for tx in range(int(left // 256), int((left + W) // 256) + 1):
 canvas = ImageEnhance.Color(canvas).enhance(0.45)
 warm = Image.new("RGB", canvas.size, (250, 238, 222))
 canvas = Image.blend(canvas, warm, 0.12)
-canvas.save("assets/map-woensel.jpg", quality=84, optimize=True, progressive=True)
-print("assets/map-woensel.jpg", canvas.size)
+canvas.save("originals/map-woensel.jpg", quality=84, optimize=True, progressive=True)
+print("originals/map-woensel.jpg", canvas.size)

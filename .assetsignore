@@ -8,8 +8,8 @@
 node_modules
 cloudflare
 tools
+originals
 wrangler.jsonc
-vercel.json
 *.md
 *.log
 package.json
