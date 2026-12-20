@@ -142,13 +142,14 @@
   var MAAND_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ORDER = [1, 2, 3, 4, 5, 6, 0]; // ma → zo
 
-  /* ---------------- Vakantiesluiting ----------------
-     Verschijnt en verdwijnt automatisch. Bij een volgende vakantie
-     alleen deze twee datums aanpassen (en de datums in de
-     specialOpeningHoursSpecification in index.html). */
+  /* ---------------- Sluiting (vakantie of kerst) ----------------
+     Balk en pop-up verschijnen en verdwijnen automatisch. Bij een volgende
+     sluiting alleen "soort" en deze twee datums aanpassen (en de datums in
+     de specialOpeningHoursSpecification in index.html). */
   var VAKANTIE = {
-    start: new Date(2026, 6, 26),    // eerste dag gesloten (26 juli 2026)
-    weerOpen: new Date(2026, 7, 19)  // eerste dag weer open (19 augustus 2026)
+    soort: "kerst",                   // "kerst" of "vakantie": bepaalt de teksten hieronder
+    start: new Date(2026, 11, 25),    // eerste dag gesloten (vrijdag 25 december 2026)
+    weerOpen: new Date(2026, 11, 27)  // eerste dag weer open (zondag 27 december 2026)
   };
 
   // "vooraf" = aankondiging, "dicht" = nu met vakantie, "voorbij" = klaar
@@ -161,6 +162,32 @@
   function datumNl(d) { return DAY_NL[d.getDay()] + " " + d.getDate() + " " + MAAND_NL[d.getMonth()]; }
   function datumEn(d) { return DAY_EN[d.getDay()] + ", " + MAAND_EN[d.getMonth()] + " " + d.getDate(); }
 
+  // teksten per soort sluiting; de datums komen altijd uit VAKANTIE
+  function sluitTekst() {
+    var van = VAKANTIE.start;
+    var tot = new Date(VAKANTIE.weerOpen.getFullYear(), VAKANTIE.weerOpen.getMonth(), VAKANTIE.weerOpen.getDate() - 1);
+    if (VAKANTIE.soort === "kerst") {
+      var dagenNl = DAY_NL[van.getDay()] + " " + van.getDate() + " en " + datumNl(tot);
+      var dagenEn = MAAND_EN[van.getMonth()] + " " + van.getDate() + " and " + tot.getDate();
+      return {
+        wegensNl: "Kerst", wegensEn: "Christmas",
+        balkNl: "Kerst: wij zijn gesloten op " + dagenNl + ".",
+        balkEn: "Christmas: we will be closed on " + dagenEn + ".",
+        redenNl: "op 1e en 2e kerstdag zijn wij gesloten", datumsNl: dagenNl,
+        redenEn: "we will be closed on Christmas Day and Boxing Day", datumsEn: dagenEn
+      };
+    }
+    var periodeNl = "van " + van.getDate() + " " + MAAND_NL[van.getMonth()] + " t/m " + tot.getDate() + " " + MAAND_NL[tot.getMonth()];
+    var periodeEn = "from " + MAAND_EN[van.getMonth()] + " " + van.getDate() + " until and including " + MAAND_EN[tot.getMonth()] + " " + tot.getDate();
+    return {
+      wegensNl: "vakantie", wegensEn: "holiday",
+      balkNl: "Vakantie: wij zijn gesloten " + periodeNl + ".",
+      balkEn: "Holiday: we will be closed " + periodeEn + ".",
+      redenNl: "i.v.m. vakantie zijn wij gesloten", datumsNl: periodeNl,
+      redenEn: "due to our holiday we will be closed", datumsEn: periodeEn
+    };
+  }
+
   // Testhulpje: voeg ?testdatum=2026-08-01 toe aan de URL om de site
   // te bekijken alsof het die dag is.
   var testdatum = null;
@@ -169,7 +196,7 @@
 
   function computeStatus(now) {
     if (vakantieFase(now) === "dicht") {
-      return { open: false, text: "Gesloten wegens vakantie · weer open " + datumNl(VAKANTIE.weerOpen) };
+      return { open: false, text: "Gesloten wegens " + sluitTekst().wegensNl + " · weer open " + datumNl(VAKANTIE.weerOpen) };
     }
     var day = now.getDay();
     var mins = now.getHours() * 60 + now.getMinutes();
@@ -205,7 +232,7 @@
 
   function paintVakantie(now) {
     var fase = vakantieFase(now);
-    var laatsteDag = new Date(VAKANTIE.weerOpen.getFullYear(), VAKANTIE.weerOpen.getMonth(), VAKANTIE.weerOpen.getDate() - 1);
+    var tekst = sluitTekst();
 
     // meldingsbalk bovenaan
     var notice = document.getElementById("vakantie-notice");
@@ -215,13 +242,11 @@
       var en = notice.querySelector('[data-role="vakantie-en"]');
       if (nl && en) {
         if (fase === "vooraf") {
-          nl.textContent = "Vakantie: wij zijn gesloten van " + VAKANTIE.start.getDate() + " " + MAAND_NL[VAKANTIE.start.getMonth()] +
-                           " t/m " + laatsteDag.getDate() + " " + MAAND_NL[laatsteDag.getMonth()] + ".";
-          en.textContent = "Holiday: we will be closed from " + MAAND_EN[VAKANTIE.start.getMonth()] + " " + VAKANTIE.start.getDate() +
-                           " until and including " + MAAND_EN[laatsteDag.getMonth()] + " " + laatsteDag.getDate() + ".";
+          nl.textContent = tekst.balkNl;
+          en.textContent = tekst.balkEn;
         } else if (fase === "dicht") {
-          nl.textContent = "Wij zijn gesloten wegens vakantie. Vanaf " + datumNl(VAKANTIE.weerOpen) + " bent u weer van harte welkom.";
-          en.textContent = "We are closed for holiday. You are very welcome again from " + datumEn(VAKANTIE.weerOpen) + ".";
+          nl.textContent = "Wij zijn gesloten wegens " + tekst.wegensNl + ". Vanaf " + datumNl(VAKANTIE.weerOpen) + " bent u weer van harte welkom.";
+          en.textContent = "We are closed for " + tekst.wegensEn + ". You are very welcome again from " + datumEn(VAKANTIE.weerOpen) + ".";
         }
       }
     }
@@ -233,11 +258,11 @@
         var el = modal.querySelector('[data-role="' + role + '"]');
         if (el) el.textContent = text;
       };
-      setText("vmodal-nl-datums", "van " + VAKANTIE.start.getDate() + " " + MAAND_NL[VAKANTIE.start.getMonth()] +
-              " t/m " + laatsteDag.getDate() + " " + MAAND_NL[laatsteDag.getMonth()]);
+      setText("vmodal-nl-reden", tekst.redenNl);
+      setText("vmodal-nl-datums", tekst.datumsNl);
       setText("vmodal-nl-open", datumNl(VAKANTIE.weerOpen).charAt(0).toUpperCase() + datumNl(VAKANTIE.weerOpen).slice(1));
-      setText("vmodal-en-datums", "from " + MAAND_EN[VAKANTIE.start.getMonth()] + " " + VAKANTIE.start.getDate() +
-              " until and including " + MAAND_EN[laatsteDag.getMonth()] + " " + laatsteDag.getDate());
+      setText("vmodal-en-reden", tekst.redenEn);
+      setText("vmodal-en-datums", tekst.datumsEn);
       setText("vmodal-en-open", datumEn(VAKANTIE.weerOpen));
 
       modalWacht(modal, fase !== "voorbij");

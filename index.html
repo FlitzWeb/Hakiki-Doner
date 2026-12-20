@@ -95,7 +95,7 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "20:00" }
   ],
   "specialOpeningHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-07-26", "validThrough": "2026-08-18" }
+    { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-25", "validThrough": "2026-12-26" }
   ]
 }
 </script>
@@ -107,20 +107,20 @@
 <!-- Herbruikbaar telefoon-icoon voor de belknoppen -->
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="ico-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol></svg>
 
-<!-- Vakantiemelding: verschijnt en verdwijnt automatisch op basis van de datums in main.js -->
+<!-- Sluitingsmelding (vakantie of kerst): verschijnt en verdwijnt automatisch op basis van VAKANTIE in main.js -->
 <div class="notice" id="vakantie-notice" hidden>
   <p class="notice__nl" data-role="vakantie-nl"></p>
   <p class="notice__en" data-role="vakantie-en"></p>
 </div>
 
-<!-- Vakantie-pop-up (zelfde datums, gevuld via main.js); één keer per bezoek -->
+<!-- Sluitings-pop-up (zelfde datums en soort, gevuld via main.js); één keer per bezoek -->
 <div class="vmodal" id="vakantie-modal" role="dialog" aria-modal="true" aria-labelledby="vmodal-title" data-gezien="hakiki-vakantie-gezien" hidden>
   <div class="vmodal__scrim" data-role="vmodal-close"></div>
   <div class="vmodal__card">
     <button class="vmodal__x" type="button" aria-label="Melding sluiten" data-role="vmodal-close">&times;</button>
 
     <h2 class="vmodal__title" id="vmodal-title">Beste klanten,</h2>
-    <p class="vmodal__body">i.v.m. vakantie zijn wij gesloten</p>
+    <p class="vmodal__body" data-role="vmodal-nl-reden"></p>
     <p class="vmodal__dates" data-role="vmodal-nl-datums"></p>
     <p class="vmodal__body"><span data-role="vmodal-nl-open"></span> bent u weer van harte welkom.</p>
     <p class="vmodal__team">Team Hakiki</p>
@@ -128,7 +128,7 @@
     <hr class="vmodal__sep" />
 
     <h2 class="vmodal__title">Dear customers,</h2>
-    <p class="vmodal__body">due to our holiday we will be closed</p>
+    <p class="vmodal__body" data-role="vmodal-en-reden"></p>
     <p class="vmodal__dates" data-role="vmodal-en-datums"></p>
     <p class="vmodal__body">On <span data-role="vmodal-en-open"></span> you are very welcome again.</p>
     <p class="vmodal__team">Team Hakiki</p>
